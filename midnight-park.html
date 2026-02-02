@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Midnight Park: Temu Gauntlet</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a0f2e 100%);
+      color: #fff;
+      padding: 20px;
+      min-height: 100vh;
+    }
+    .box {
+      max-width: 700px;
+      margin: auto;
+      background: #1c1c2b;
+      padding: 30px;
+      border-radius: 10px;
+      border: 2px solid #6c63ff;
+      box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 10px;
+      text-shadow: 0 0 10px #6c63ff;
+    }
+    #story {
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 20px 0;
+      padding: 15px;
+      background: #0f0f1a;
+      border-left: 4px solid #6c63ff;
+      border-radius: 5px;
+      min-height: 100px;
+    }
+    #choices {
+      margin: 20px 0;
+    }
+    button {
+      margin: 8px 0;
+      padding: 12px;
+      width: 100%;
+      background: #6c63ff;
+      border: 2px solid #6c63ff;
+      color: white;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    button:hover {
+      background: #857dff;
+      transform: translateX(5px);
+      box-shadow: 0 0 10px rgba(108, 99, 255, 0.5);
+    }
+    .stats {
+      margin-top: 20px;
+      padding: 15px;
+      background: #0f0f1a;
+      border-radius: 6px;
+    }
+    .stat-row {
+      margin: 8px 0;
+      font-weight: bold;
+    }
+    .inventory {
+      margin-top: 15px;
+      padding: 10px;
+      background: #2a2a3e;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+    .ending-screen h2 {
+      font-size: 28px;
+      margin: 20px 0;
+      text-shadow: 0 0 15px #6c63ff;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>🌙 Midnight Park: Temu Gauntlet</h1>
+  <p id="story">Thanos is on his knees. The case is under the bench. Sirens fade. The park is quiet. What do you do?</p>
+
+  <div id="choices">
+    <button onclick="choose('A')">A) Grab the case and run</button>
+    <button onclick="choose('B')">B) Open the case first</button>
+    <button onclick="choose('C')">C) Leave it and walk away</button>
+    <button onclick="choose('D')">D) Use the fake stones</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-row">❤️ Health: <span id="health">100</span>/100</div>
+    <div class="stat-row">🧠 IQ: <span id="iq">130</span>/200</div>
+    <div class="stat-row">✨ Aura: <span id="aura">170</span>/300</div>
+    <div class="stat-row">💸 Cash: £<span id="cash">0</span></div>
+  </div>
+
+  <div class="inventory" id="inventory" style="display:none;">
+    📦 Inventory: <span id="inv-items"></span>
+  </div>
+</div>
+
+<script>
+  let stats = { health: 100, iq: 130, aura: 170, cash: 0 };
+  let inventory = [];
+  let scene = 1;
+
+  function updateStats() {
+    document.getElementById("health").innerText = stats.health;
+    document.getElementById("iq").innerText = stats.iq;
+    document.getElementById("aura").innerText = stats.aura;
+    document.getElementById("cash").innerText = stats.cash;
+    if (inventory.length > 0) {
+      document.getElementById("inventory").style.display = "block";
+      document.getElementById("inv-items").innerText = inventory.join(", ");
+    }
+    if (stats.health <= 0) endGame("💀 Game Over: You got caught!");
+  }
+
+  function choose(option) {
+    const story = document.getElementById("story");
+    const choicesDiv = document.getElementById("choices");
+
+    if (scene === 1) {
+      if (option === 'A') {
+        stats.cash += 10000;
+        stats.health -= 10;
+        inventory.push("Mystery Case");
+        story.innerText = "You grab the case and sprint! You have £10,000 now. A car approaches...";
+        scene = 2;
+      } else if (option === 'B') {
+        stats.aura += 30;
+        stats.cash += 5000;
+        inventory.push("Cash Stack", "Burner Phone", "New Game+ Key");
+        story.innerText = "Inside: £5000, a burner phone, and a mysterious key. Your aura grows stronger. Time to escape...";
+        scene = 2;
+      } else if (option === 'C') {
+        stats.iq += 5;
+        story.innerText = "You walk away. Smart choice. The sirens fade into distance. You're safe but empty-handed.";
+        scene = 3;
+      } else if (option === 'D') {
+        stats.aura += 50;
+        inventory.push("Fake Infinity Stones");
+        story.innerText = "The stones glow! Luck bends. The universe lets you cook. Something cosmic awakens...";
+        scene = 2;
+      }
+      updateStats();
+      setTimeout(() => renderScene(scene), 1500);
+    } else if (scene === 2) {
+      if (option === 'A') {
+        stats.health -= 20;
+        stats.cash += 5000;
+        story.innerText = "You jump into the river! Cold water, but you escape. £5000 bonus. Now what?";
+        scene = 3;
+      } else if (option === 'B') {
+        stats.aura += 20;
+        story.innerText = "You hide in the alley. The car passes. You're clever. Your aura shimmers.";
+        scene = 3;
+      } else if (option === 'C') {
+        stats.aura -= 30;
+        stats.cash -= 3000;
+        story.innerText = "They take £3000 as 'tax'. You negotiated but lost money. At least you're alive.";
+        scene = 3;
+      } else if (option === 'D') {
+        if (stats.iq >= 120) {
+          stats.iq += 10;
+          stats.aura += 25;
+          story.innerText = "Your IQ saves you! You hack their GPS. They drive off wrong direction. Genius.";
+        } else {
+          stats.health -= 15;
+          story.innerText = "You try to outsmart them... it fails. They catch you but let you go with a warning.";
+        }
+        scene = 3;
+      }
+      updateStats();
+      setTimeout(() => renderScene(scene), 1500);
+    } else if (scene === 3) {
+      if (option === 'A') {
+        endGame("🏆 Good Ending: You're rich and alive. The perfect heist. Final Stats: Health " + stats.health + " | IQ " + stats.iq + " | Aura " + stats.aura + " | Cash £" + stats.cash);
+      } else if (option === 'B') {
+        if (inventory.includes("Mystery Case") || inventory.includes("New Game+ Key")) {
+          endGame("🔮 Secret Ending: The case holds the key to everything. You're unstoppable now!");
+        } else {
+          endGame("🏆 Good Ending: You live comfortably with your secrets.");
+        }
+      } else if (option === 'C') {
+        stats.health -= 15;
+        endGame("😢 Bittersweet Ending: You help Thanos escape. Legend status achieved!");
+      } else if (option === 'D') {
+        stats.aura += 40;
+        endGame("🌌 Mystery Ending: You vanish into the night. No one will find you.");
+      }
+    }
+  }
+
+  function renderScene(sceneNum) {
+    const story = document.getElementById("story");
+    const choicesDiv = document.getElementById("choices");
+
+    if (sceneNum === 2) {
+      story.innerText = "A black car approaches. You're still carrying the case. What now?";
+      choicesDiv.innerHTML = `
+        <button onclick="choose('A')">A) Jump into the river</button>
+        <button onclick="choose('B')">B) Hide in an alley</button>
+        <button onclick="choose('C')">C) Negotiate with them</button>
+        <button onclick="choose('D')">D) Use your IQ to outsmart them</button>
+      `;
+    } else if (sceneNum === 3) {
+      story.innerText = "You made it. Now what's your next move?";
+      choicesDiv.innerHTML = `
+        <button onclick="choose('A')">A) Lay low and count your cash</button>
+        <button onclick="choose('B')">B) Find out what's in the case</button>
+        <button onclick="choose('C')">C) Go back and help Thanos</button>
+        <button onclick="choose('D')">D) Disappear completely</button>
+      `;
+    }
+  }
+
+  function endGame(message) {
+    document.getElementById("story").innerHTML = "<h2>" + message + "</h2>";
+    document.getElementById("choices").innerHTML = '<button onclick="location.reload()">🔄 Play Again</button>';
+  }
+
+  updateStats();
+</script>
+
+</body>
+</html>
